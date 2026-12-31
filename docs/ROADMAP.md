@@ -4,7 +4,6 @@ Lista viva: acá va toda idea o pendiente que surja y no se haga en el momento. 
 
 ## Pendiente para salir a producción
 
-- [ ] Agregar la base Neon al proyecto de Vercel y volver a desplegar
 - [ ] Crear el usuario administrador (`npm run user:create`)
 - [ ] Conectar WhatsApp: cuenta de Meta, número dedicado y las dos plantillas aprobadas
 - [ ] Probar con un número propio que los botones Confirmo y Cancelar turno lleguen bien (el formato no se pudo confirmar en la documentación de Meta)
@@ -25,5 +24,6 @@ En orden sugerido. Ninguna está empezada.
 
 ## Hecho
 
+- 2026-12-31: base Neon `kairos-db` creada (plan gratuito, Virginia, sólo producción) y primer deploy exitoso.
 - 2026-12-31: repositorio conectado a Vercel (equipo personal, plan Pro).
 - 2026-12-31: primera versión con agenda, pacientes, bloqueos, acceso con clave y recordatorios por WhatsApp (en modo simulado).
