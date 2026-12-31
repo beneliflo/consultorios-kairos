@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
   "functions": {
     "src/app/api/jobs/recordatorios/route.ts": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]
