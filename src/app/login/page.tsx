@@ -19,6 +19,9 @@ export default async function LoginPage() {
           <input className="input" type="password" name="password" autoComplete="current-password" required />
         </Field>
       </ActionForm>
+      <p className="text-muted mt-5 text-sm">
+        <span className="text-ink font-semibold">¿Olvidaste tu clave?</span> Pedile una nueva a un administrador del consultorio.
+      </p>
     </AuthShell>
   );
 }

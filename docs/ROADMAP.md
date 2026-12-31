@@ -21,6 +21,7 @@ En orden sugerido. Ninguna está empezada.
 5. **Cobros y señas.** Registrar pagos y, si hace falta, pedir una seña al reservar.
 6. **Verificación en dos pasos.** Un código además de la clave, al menos para los administradores.
 7. **Feriados nacionales.** Cargarlos como bloqueos de forma automática.
+8. **Recuperar la clave por email.** Un link para que cada persona la restablezca sola. Necesita un servicio de envío y un dominio propio; hoy la restablece un administrador desde Ajustes.
 
 ## Decisiones
 
@@ -30,6 +31,7 @@ En orden sugerido. Ninguna está empezada.
 
 ## Hecho
 
+- 2026-12-31: texto en el ingreso que explica qué hacer si te olvidaste la clave.
 - 2026-12-31: vista previa con el logo al compartir el link, e ícono para la pantalla de inicio del iPhone.
 - 2026-12-31: usuario administrador creado en producción.
 - 2026-12-31: logo de Consultorios Kairos en el ingreso, el menú y el ícono, y colores de la marca en toda la app.
