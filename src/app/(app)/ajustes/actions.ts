@@ -10,8 +10,6 @@ import { requireAdmin, requireUser, revokeSessions } from "@/lib/auth";
 import * as f from "@/lib/form";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
-const newPassword = z.string().min(10, "La clave tiene que tener al menos 10 caracteres.").max(200, "La clave es demasiado larga.");
-
 const settingsSchema = z.object({
   clinicName: f.required("Escribí el nombre del consultorio."),
   clinicAddress: f.text(200),
@@ -34,7 +32,7 @@ export async function saveSettings(data: FormData): Promise<ActionState> {
 
 export async function changePassword(data: FormData): Promise<ActionState> {
   const { id } = await requireUser();
-  const next = newPassword.safeParse(data.get("next"));
+  const next = f.newPassword.safeParse(data.get("next"));
   if (!next.success) return { error: next.error.issues[0].message };
   if (next.data !== data.get("repeat")) return { error: "Las claves nuevas no coinciden." };
   const db = await getDb();
@@ -51,7 +49,7 @@ const userSchema = z.object({
   name: f.required("Escribí el nombre."),
   email: z.email("El email no es válido.").transform((v) => v.toLowerCase()),
   role: z.enum(["admin", "staff"]),
-  password: newPassword,
+  password: f.newPassword,
 });
 
 export async function createUser(data: FormData): Promise<ActionState> {
@@ -61,13 +59,13 @@ export async function createUser(data: FormData): Promise<ActionState> {
   const { password, ...values } = parsed.data;
   const db = await getDb();
   try {
-    await db.insert(users).values({ ...values, passwordHash: await hashPassword(password) });
+    await db.insert(users).values({ ...values, passwordHash: await hashPassword(password), mustChangePassword: true });
   } catch (error) {
     if (f.pgCode(error) === f.UNIQUE_VIOLATION) return { error: "Ya hay un usuario con ese email." };
     throw error;
   }
   refresh();
-  return { ok: "Usuario creado. Pasale su clave por un medio seguro." };
+  return { ok: "Usuario creado. Pasale la clave inicial: al ingresar va a tener que elegir una propia." };
 }
 
 export async function setUserActive(userId: string, active: boolean): Promise<ActionState> {
@@ -82,10 +80,10 @@ export async function setUserActive(userId: string, active: boolean): Promise<Ac
 
 export async function resetPassword(userId: string, data: FormData): Promise<ActionState> {
   await requireAdmin();
-  const next = newPassword.safeParse(data.get("password"));
+  const next = f.newPassword.safeParse(data.get("password"));
   if (!next.success) return { error: next.error.issues[0].message };
   const db = await getDb();
-  await db.update(users).set({ passwordHash: await hashPassword(next.data) }).where(eq(users.id, z.uuid().parse(userId)));
+  await db.update(users).set({ passwordHash: await hashPassword(next.data), mustChangePassword: true }).where(eq(users.id, z.uuid().parse(userId)));
   await revokeSessions(userId);
-  return { ok: "Clave cambiada. Se cerraron sus sesiones." };
+  return { ok: "Clave cambiada. Se cerraron sus sesiones y al ingresar va a tener que elegir una propia." };
 }

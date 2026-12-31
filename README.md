@@ -35,7 +35,7 @@ npm run lint
 
    Después borrá `.env.local` o vaciá `DATABASE_URL`: si queda, `npm run dev` trabaja sobre la base real. El resto del equipo se agrega desde Ajustes.
 
-Si el proyecto tiene Deployment Protection para todo salvo dominios propios, conectá un dominio: en la dirección `.vercel.app` Vercel pide iniciar sesión y Meta no puede llegar al webhook.
+La dirección para usar es la de producción, `https://consultorios-kairos.vercel.app`; no hace falta un dominio propio. Las demás direcciones `.vercel.app` del proyecto piden cuenta de Vercel.
 
 La revisión de recordatorios se programa sola cada 15 minutos (`schedules` en `vercel.json`). Se ve en la pestaña Schedules del proyecto.
 
@@ -63,7 +63,7 @@ Usa la API oficial de Meta (WhatsApp Cloud API), que cobra por mensaje según su
    | `WHATSAPP_APP_SECRET` | Configuración de la app → Básica |
    | `WHATSAPP_VERIFY_TOKEN` | Una cadena larga al azar que inventás vos |
 
-4. En la app de Meta, configurá el webhook con la URL `https://TU-DOMINIO/api/whatsapp`, el mismo verify token, y suscribilo al campo `messages`.
+4. En la app de Meta, configurá el webhook con la URL `https://consultorios-kairos.vercel.app/api/whatsapp`, el mismo verify token, y suscribilo al campo `messages`.
 5. Probalo con tu propio número: cargate como paciente, date un turno y usá "Enviar recordatorio ahora".
 
 Los celulares se guardan como `+549…`. Si con el número de prueba de Meta aparece el error 131030, ese destinatario no está en la lista de permitidos de la app.
@@ -74,7 +74,7 @@ Los celulares se guardan como `+549…`. Si con el número de prueba de Meta apa
 - **Recordatorio al paciente:** 24, 48 o 72 h antes, sólo entre las 8 y las 21 h, y sólo a quien aceptó recibirlos. Si se reprograma el turno, se manda uno nuevo y los botones del anterior dejan de actuar.
 - **Agenda al profesional:** un mensaje por día con sus turnos, a la hora elegida en Ajustes.
 - **Sin duplicados:** cada mensaje tiene una clave única en la base. Los errores temporales de Meta se reintentan hasta 3 veces.
-- **Acceso:** email y clave por persona, sesiones de 12 h, y límite de intentos fallidos. El rol Equipo no ve profesionales, usuarios ni ajustes del consultorio.
+- **Acceso:** las cuentas las crea un administrador con una clave inicial, y en el primer ingreso hay que cambiarla. Email y clave por persona, sesiones de 12 h, y límite de intentos fallidos. El rol Equipo no ve profesionales, usuarios ni ajustes del consultorio.
 
 | Carpeta | Contenido |
 |---|---|

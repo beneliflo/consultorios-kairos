@@ -38,7 +38,7 @@ await client.connect();
 await client.query(
   `insert into users (name, email, password_hash, role) values ($1, $2, $3, 'admin')
    on conflict (email) do update
-     set name = excluded.name, password_hash = excluded.password_hash, role = 'admin', active = true`,
+     set name = excluded.name, password_hash = excluded.password_hash, role = 'admin', active = true, must_change_password = false`,
   [name, email, await hashPassword(password)],
 );
 await client.query(

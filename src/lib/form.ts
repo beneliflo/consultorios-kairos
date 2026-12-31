@@ -32,6 +32,11 @@ export const phone = z
     return normalized;
   });
 
+export const newPassword = z
+  .string({ error: "Escribí una clave." })
+  .min(10, "La clave tiene que tener al menos 10 caracteres.")
+  .max(200, "La clave es demasiado larga.");
+
 /** Código de error de Postgres, si lo hay (Drizzle lo envuelve en `cause`). */
 export function pgCode(error: unknown): string | undefined {
   const e = error as { code?: string; cause?: { code?: string } } | null;

@@ -23,6 +23,8 @@ export const users = pgTable("users", {
   passwordHash: text("password_hash").notNull(),
   role: userRole("role").notNull().default("staff"),
   active: boolean("active").notNull().default(true),
+  // La clave la puso un administrador: hay que elegir una propia antes de usar el sistema.
+  mustChangePassword: boolean("must_change_password").notNull().default(false),
   createdAt: createdAt(),
 });
 

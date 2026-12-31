@@ -14,14 +14,20 @@ const ATTEMPT_WINDOW_MINUTES = 15;
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
-export type SessionUser = { id: string; name: string; email: string; role: "admin" | "staff" };
+export type SessionUser = { id: string; name: string; email: string; role: "admin" | "staff"; mustChangePassword: boolean };
 
 export const getUser = cache(async (): Promise<SessionUser | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
   const db = await getDb();
   const [user] = await db
-    .select({ id: users.id, name: users.name, email: users.email, role: users.role })
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      role: users.role,
+      mustChangePassword: users.mustChangePassword,
+    })
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))
     .where(
@@ -36,7 +42,9 @@ export const getUser = cache(async (): Promise<SessionUser | null> => {
 
 /** Toda página y toda acción del backoffice empieza por acá. */
 export async function requireUser(): Promise<SessionUser> {
-  return (await getUser()) ?? redirect("/login");
+  const user = (await getUser()) ?? redirect("/login");
+  if (user.mustChangePassword) redirect("/nueva-clave");
+  return user;
 }
 
 export async function requireAdmin(): Promise<SessionUser> {

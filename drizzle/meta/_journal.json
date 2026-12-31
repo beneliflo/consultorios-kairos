@@ -15,6 +15,13 @@
       "when": 1798730629950,
       "tag": "0001_reglas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798754438913,
+      "tag": "0002_clave_inicial",
+      "breakpoints": true
     }
   ]
 }

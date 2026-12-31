@@ -40,7 +40,7 @@ export default async function SettingsPage() {
   const [config, team] = await Promise.all([
     getSettings(),
     db
-      .select({ id: users.id, name: users.name, email: users.email, role: users.role, active: users.active })
+      .select({ id: users.id, name: users.name, email: users.email, role: users.role, active: users.active, mustChangePassword: users.mustChangePassword })
       .from(users)
       .orderBy(asc(users.name)),
   ]);
@@ -91,6 +91,7 @@ export default async function SettingsPage() {
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{u.name}</p>
                       <p className="text-muted truncate">{u.email}</p>
+                      {u.active && u.mustChangePassword && <p className="text-warn text-xs">Todavía no eligió su clave</p>}
                     </div>
                     <Badge tone={u.active ? "brand" : "neutral"}>{!u.active ? "Inactivo" : u.role === "admin" ? "Administrador" : "Equipo"}</Badge>
                   </div>
@@ -99,7 +100,7 @@ export default async function SettingsPage() {
                       <summary className="text-brand w-fit py-1 font-semibold">Administrar</summary>
                       <div className="bg-ground mt-2 space-y-4 rounded-md p-4">
                         <ActionForm action={resetPassword.bind(null, u.id)} submitLabel="Cambiar clave" submitClassName="btn-secondary" resetOnSuccess>
-                          <Field label="Clave nueva para esta persona">
+                          <Field label="Clave inicial nueva" hint="La va a tener que cambiar al ingresar.">
                             <input className="input" type="password" name="password" autoComplete="new-password" minLength={10} required />
                           </Field>
                         </ActionForm>
@@ -125,7 +126,7 @@ export default async function SettingsPage() {
                     <option value="admin">Administrador: además, profesionales, ajustes y usuarios</option>
                   </select>
                 </Field>
-                <Field label="Clave" hint="Al menos 10 caracteres.">
+                <Field label="Clave inicial" hint="Al menos 10 caracteres. La va a tener que cambiar en su primer ingreso.">
                   <input className="input" type="password" name="password" autoComplete="new-password" minLength={10} required />
                 </Field>
               </ActionForm>

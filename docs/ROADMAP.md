@@ -7,7 +7,6 @@ Lista viva: acá va toda idea o pendiente que surja y no se haga en el momento. 
 - [ ] Crear el usuario administrador (`npm run user:create`)
 - [ ] Conectar WhatsApp: cuenta de Meta, número dedicado y las dos plantillas aprobadas
 - [ ] Probar con un número propio que los botones Confirmo y Cancelar turno lleguen bien (el formato no se pudo confirmar en la documentación de Meta)
-- [ ] Conectar un dominio propio en Vercel. Las direcciones `.vercel.app` del proyecto piden cuenta de Vercel (Deployment Protection), así que sin dominio propio no entran ni el equipo ni los avisos de WhatsApp
 - [ ] Decidir si el repositorio pasa a privado
 - [ ] Revisar las 3 alertas de `npm audit` que vienen de `@vercel/schedules`
 
@@ -20,10 +19,18 @@ En orden sugerido. Ninguna está empezada.
 3. **Aviso al profesional cuando un paciente cancela.** Hoy sólo aparece en la pantalla de inicio; por WhatsApp necesita otra plantilla aprobada.
 4. **Reserva online.** Una página pública donde el paciente elige un horario libre.
 5. **Cobros y señas.** Registrar pagos y, si hace falta, pedir una seña al reservar.
-6. **Feriados nacionales.** Cargarlos como bloqueos de forma automática.
+6. **Verificación en dos pasos.** Un código además de la clave, al menos para los administradores.
+7. **Feriados nacionales.** Cargarlos como bloqueos de forma automática.
+
+## Decisiones
+
+- Acceso con email y clave por persona, no una clave compartida: se puede dar de baja a alguien sin cambiarle la clave al resto.
+- Sin registro abierto: las cuentas las crea un administrador, y cada persona elige su propia clave en el primer ingreso.
+- Sin dominio propio por ahora. Se usa `https://consultorios-kairos.vercel.app`, que es pública y está protegida por el login de la app.
 
 ## Hecho
 
+- 2026-12-31: cambio de clave obligatorio en el primer ingreso y cuando un administrador la restablece.
 - 2026-12-31: base Neon `kairos-db` creada (plan gratuito, Virginia, sólo producción) y primer deploy exitoso.
 - 2026-12-31: repositorio conectado a Vercel (equipo personal, plan Pro).
 - 2026-12-31: primera versión con agenda, pacientes, bloqueos, acceso con clave y recordatorios por WhatsApp (en modo simulado).
