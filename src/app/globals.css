@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-kairos), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ground: #f3f6f5;
+  --color-surface: #ffffff;
+  --color-line: #dbe3e0;
+  --color-ink: #15231f;
+  --color-muted: #586862;
+  --color-brand: #0f5257;
+  --color-brand-dark: #0a3c40;
+  --color-brand-soft: #e0eeec;
+  /* Reservado para el momento presente: la línea de "ahora" y el logo. */
+  --color-now: #df4f26;
+  --color-ok: #226b43;
+  --color-ok-soft: #e2f2e8;
+  --color-warn: #7d5400;
+  --color-warn-soft: #fbf0d6;
+  --color-danger: #a8261c;
+  --color-danger-soft: #fbe7e4;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(10 30 28 / 0.45);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand hover:bg-brand-dark text-white;
+  }
+  .btn-secondary {
+    @apply border-line bg-surface hover:bg-ground border;
+  }
+  .btn-danger {
+    @apply border-danger/30 text-danger bg-surface hover:bg-danger-soft border;
+  }
+  .input {
+    @apply border-line bg-surface min-h-10 w-full rounded-md border px-3 py-2 text-base sm:text-sm;
+  }
+  .input:focus-visible {
+    @apply border-brand outline-offset-0;
+  }
+  .panel {
+    @apply border-line bg-surface rounded-lg border;
+  }
+  .hatched {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(21 35 31 / 0.09) 0 5px,
+      rgb(21 35 31 / 0.03) 5px 10px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
