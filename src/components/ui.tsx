@@ -1,16 +1,31 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { AppointmentStatus, Message } from "@/db/schema";
 
-export function Logo({ className = "" }: { className?: string }) {
+export const Logo = ({ className = "" }: { className?: string }) => (
+  <span
+    role="img"
+    aria-label="Kairos"
+    className={`logo aspect-[844/202] ${className}`}
+    style={{ "--logo": "url(/kairos.svg)" } as CSSProperties}
+  />
+);
+
+/** Marco de las pantallas previas a entrar: ingreso y elección de clave. */
+export function AuthShell({ title, detail, children }: { title: string; detail?: string; children: ReactNode }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 text-lg font-bold tracking-tight ${className}`}>
-      <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-        <rect width="32" height="32" rx="7" className="fill-brand" />
-        <path d="M10 7v18M22 7 11.5 16.5 22 25" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="11" cy="16.3" r="3.2" className="fill-now" />
-      </svg>
-      Kairos
-    </span>
+    <main className="bg-logo flex min-h-dvh flex-col items-center justify-center gap-9 p-4">
+      <span
+        role="img"
+        aria-label="Kairos, salud mental"
+        className="logo aspect-[844/306] w-56 text-white sm:w-64"
+        style={{ "--logo": "url(/kairos-salud-mental.svg)" } as CSSProperties}
+      />
+      <div className="bg-surface w-full max-w-sm rounded-xl p-7 shadow-xl">
+        <h1 className="text-xl font-bold tracking-tight">{title}</h1>
+        {detail && <p className="text-muted mt-1 text-sm">{detail}</p>}
+        <div className="mt-5">{children}</div>
+      </div>
+    </main>
   );
 }
 

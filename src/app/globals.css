@@ -3,15 +3,17 @@
 @theme {
   --font-sans: var(--font-kairos), ui-sans-serif, system-ui, sans-serif;
 
-  --color-ground: #f3f6f5;
+  --color-ground: #f7f4f2;
   --color-surface: #ffffff;
-  --color-line: #dbe3e0;
-  --color-ink: #15231f;
-  --color-muted: #586862;
-  --color-brand: #0f5257;
-  --color-brand-dark: #0a3c40;
-  --color-brand-soft: #e0eeec;
-  /* Reservado para el momento presente: la línea de "ahora" y el logo. */
+  --color-line: #e5dcd7;
+  --color-ink: #2b221d;
+  --color-muted: #6a5d56;
+  /* Marrón del logo. Con texto blanco encima se usa --color-brand, más oscuro. */
+  --color-logo: #9c8275;
+  --color-brand: #765c4f;
+  --color-brand-dark: #523e34;
+  --color-brand-soft: #efe6e1;
+  /* Reservado para el momento presente: la línea de "ahora". */
   --color-now: #df4f26;
   --color-ok: #226b43;
   --color-ok-soft: #e2f2e8;
@@ -38,11 +40,16 @@
     outline-offset: 2px;
   }
   dialog::backdrop {
-    background: rgb(10 30 28 / 0.45);
+    background: rgb(43 34 29 / 0.5);
   }
 }
 
 @layer components {
+  /* El logo toma el color del texto. */
+  .logo {
+    @apply block bg-current;
+    mask: var(--logo) center / contain no-repeat;
+  }
   .btn {
     @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50;
   }
@@ -67,8 +74,8 @@
   .hatched {
     background-image: repeating-linear-gradient(
       -45deg,
-      rgb(21 35 31 / 0.09) 0 5px,
-      rgb(21 35 31 / 0.03) 5px 10px
+      rgb(43 34 29 / 0.09) 0 5px,
+      rgb(43 34 29 / 0.03) 5px 10px
     );
   }
 }

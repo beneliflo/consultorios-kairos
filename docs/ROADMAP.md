@@ -6,6 +6,7 @@ Lista viva: acá va toda idea o pendiente que surja y no se haga en el momento. 
 
 - [ ] Crear el usuario administrador (`npm run user:create`)
 - [ ] Conectar WhatsApp: cuenta de Meta, número dedicado y las dos plantillas aprobadas
+- [ ] Reemplazar el logo por el archivo original del diseñador, si existe (el actual se redibujó a partir de la imagen de Instagram: `public/*.svg` y `src/app/icon.svg`)
 - [ ] Probar con un número propio que los botones Confirmo y Cancelar turno lleguen bien (el formato no se pudo confirmar en la documentación de Meta)
 - [ ] Decidir si el repositorio pasa a privado
 - [ ] Revisar las 3 alertas de `npm audit` que vienen de `@vercel/schedules`
@@ -30,6 +31,7 @@ En orden sugerido. Ninguna está empezada.
 
 ## Hecho
 
+- 2026-12-31: logo de Consultorios Kairos en el ingreso, el menú y el ícono, y colores de la marca en toda la app.
 - 2026-12-31: cambio de clave obligatorio en el primer ingreso y cuando un administrador la restablece.
 - 2026-12-31: base Neon `kairos-db` creada (plan gratuito, Virginia, sólo producción) y primer deploy exitoso.
 - 2026-12-31: repositorio conectado a Vercel (equipo personal, plan Pro).

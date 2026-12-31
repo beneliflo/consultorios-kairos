@@ -21,7 +21,7 @@ export function Nav({ user }: { user: { name: string; role: string } }) {
   return (
     <aside className="border-line bg-surface sticky top-0 z-30 flex shrink-0 flex-col border-b lg:h-dvh lg:w-56 lg:border-r lg:border-b-0">
       <div className="flex items-center justify-between px-4 pt-3 lg:px-5 lg:pt-5 lg:pb-4">
-        <Logo />
+        <Logo className="text-brand-dark w-28 lg:w-32" />
         <form action={logoutAction} className="lg:hidden">
           <button className="text-muted flex size-10 items-center justify-center" aria-label="Salir">
             <LogOut className="size-5" />
