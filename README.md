@@ -4,6 +4,8 @@ Backoffice de turnos para consultorios: agenda, pacientes, bloqueos de fechas y 
 
 Next.js 16 · React 19 · Tailwind 4 · Postgres (Drizzle) · Vercel
 
+Pendientes e ideas: [docs/ROADMAP.md](docs/ROADMAP.md).
+
 ## Probarlo en tu máquina
 
 ```bash
@@ -32,6 +34,8 @@ npm run lint
    ```
 
    Después borrá `.env.local` o vaciá `DATABASE_URL`: si queda, `npm run dev` trabaja sobre la base real. El resto del equipo se agrega desde Ajustes.
+
+Si el proyecto tiene Deployment Protection para todo salvo dominios propios, conectá un dominio: en la dirección `.vercel.app` Vercel pide iniciar sesión y Meta no puede llegar al webhook.
 
 La revisión de recordatorios se programa sola cada 15 minutos (`schedules` en `vercel.json`). Se ve en la pestaña Schedules del proyecto.
 

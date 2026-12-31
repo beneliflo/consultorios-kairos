@@ -1,0 +1,29 @@
+# Próximos pasos y propuestas
+
+Lista viva: acá va toda idea o pendiente que surja y no se haga en el momento. Al terminar algo, se pasa a "Hecho" con la fecha.
+
+## Pendiente para salir a producción
+
+- [ ] Agregar la base Neon al proyecto de Vercel y volver a desplegar
+- [ ] Crear el usuario administrador (`npm run user:create`)
+- [ ] Conectar WhatsApp: cuenta de Meta, número dedicado y las dos plantillas aprobadas
+- [ ] Probar con un número propio que los botones Confirmo y Cancelar turno lleguen bien (el formato no se pudo confirmar en la documentación de Meta)
+- [ ] Conectar un dominio propio en Vercel. Las direcciones `.vercel.app` del proyecto piden cuenta de Vercel (Deployment Protection), así que sin dominio propio no entran ni el equipo ni los avisos de WhatsApp
+- [ ] Decidir si el repositorio pasa a privado
+- [ ] Revisar las 3 alertas de `npm audit` que vienen de `@vercel/schedules`
+
+## Propuestas
+
+En orden sugerido. Ninguna está empezada.
+
+1. **Permisos por profesional.** Que cada profesional vea sólo a sus pacientes y su agenda. Hoy todo el equipo ve todo; conviene resolverlo antes de sumar varios profesionales.
+2. **Turnos fijos semanales.** Repetir un turno todas las semanas o cada quince días, por ejemplo para psicología.
+3. **Aviso al profesional cuando un paciente cancela.** Hoy sólo aparece en la pantalla de inicio; por WhatsApp necesita otra plantilla aprobada.
+4. **Reserva online.** Una página pública donde el paciente elige un horario libre.
+5. **Cobros y señas.** Registrar pagos y, si hace falta, pedir una seña al reservar.
+6. **Feriados nacionales.** Cargarlos como bloqueos de forma automática.
+
+## Hecho
+
+- 2026-12-31: repositorio conectado a Vercel (equipo personal, plan Pro).
+- 2026-12-31: primera versión con agenda, pacientes, bloqueos, acceso con clave y recordatorios por WhatsApp (en modo simulado).
